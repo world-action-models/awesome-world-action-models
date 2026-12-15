@@ -82,10 +82,10 @@ Papers are grouped by the survey's three families and listed by first arXiv mont
 
 | Family | Papers | What it predicts |
 |:---|:---:|:---|
-| [Render-and-Decode](#render-and-decode) | 58 | A visible or rendered future, such as RGB video, RGB-D, or multi-view frames. |
+| [Render-and-Decode](#render-and-decode) | 59 | A visible or rendered future, such as RGB video, RGB-D, or multi-view frames. |
 | [Latent-Only](#latent-only) | 39 | A hidden future representation, such as denoising features, teacher embeddings, flow, masks, or value maps. |
 | [Video-Generation-Free](#video-generation-free) | 14 | A non-video predictive signal from an LLM, VLM, diffusion policy, JEPA / DINO model, audio model, or geometric predictor. |
-| **Total** | **111** | ⚡ 27 papers carry an explicit efficiency move |
+| **Total** | **112** | ⚡ 27 papers carry an explicit efficiency move |
 
 ## Render-and-Decode
 
@@ -151,6 +151,7 @@ These methods produce a visible or otherwise rendered future, such as RGB video,
 | 2026-05 | [SWEET: Sparse World Modeling with Image Editing for Embodied Task Execution (SWEET)](https://arxiv.org/abs/2605.19319) | FLUX Kontext image-editing DiT fine-tuned with LoRA rank 32 plus a modified diffusion policy with DDPM denoising | Pixel (decoded) | SWEET treats a pretrained image editing model as a sparse visual world model that successively imagines task-critical keyframes and feeds adjacent pairs to a goal-conditioned diffusion policy, producing visual plans roughly forty times faster than a dense Wan2.2 video rollout. |
 | 2026-05 | [DriveWAM: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving (DriveWAM)](https://arxiv.org/abs/2605.28544) | Wan2.2-5B video DiT with frozen Qwen3-VL-8B guidance VLM | Pixel (latent) | DriveWAM turns a Wan2.2-5B video DiT into an autoregressive video-action policy with chunk-level VLM intent guidance and a bounded selective KV memory pool that keeps prediction-relevant tokens for long-horizon driving. |
 | 2026-05 | [Turning Video Models into Generalist Robot Policies (VERA)](https://arxiv.org/abs/2605.27817) | Action-free video planner + Jacobian inverse dynamics | Pixel (decoded) | Loose WAM: a separate J-IDM translates generated visual lookahead into robot action chunks while leaving the video world model action-free. |
+| 2026-12 | [JEV-WAM: In-Context Learning from Human Ego Demonstrations (JEV-WAM)](https://arxiv.org/abs/2612.09104) | Qwen3.5 VLM (JEV) + Wan2.2-TI2V-5B video DiT with ControlNet-style branch and action expert | Pixel (latent) | JEV-WAM encodes bare-hand human videos and robot trajectories into a shared event-adaptive virtual-gripper action space (EGO), pairing closed-loop VLM segment selection with Wan2.2 future-frame and action prediction for zero-shot human-to-robot in-context imitation without paired human-robot data. |
 
 ---
 
