@@ -83,9 +83,9 @@ Papers are grouped by the survey's three families and listed by first arXiv mont
 | Family | Papers | What it predicts |
 |:---|:---:|:---|
 | [Render-and-Decode](#render-and-decode) | 59 | A visible or rendered future, such as RGB video, RGB-D, or multi-view frames. |
-| [Latent-Only](#latent-only) | 39 | A hidden future representation, such as denoising features, teacher embeddings, flow, masks, or value maps. |
+| [Latent-Only](#latent-only) | 40 | A hidden future representation, such as denoising features, teacher embeddings, flow, masks, or value maps. |
 | [Video-Generation-Free](#video-generation-free) | 14 | A non-video predictive signal from an LLM, VLM, diffusion policy, JEPA / DINO model, audio model, or geometric predictor. |
-| **Total** | **112** | ⚡ 27 papers carry an explicit efficiency move |
+| **Total** | **113** | ⚡ 27 papers carry an explicit efficiency move |
 
 ## Render-and-Decode
 
@@ -200,6 +200,7 @@ These methods predict the future inside hidden states or compact signals instead
 | 2026-05 | [tau_0-WM: A Unified Video-Action World Model for Robotic Manipulation (tau_0-WM)](https://arxiv.org/abs/2606.01027) | 5.5B-parameter Wan2.2-TI2V-5B video DiT with a 0.5B-parameter Action DiT coupled by cross-attention, plus a separate Action-Conditioned Video Simulator that reuses the Wan video transformer with action conditioning | Pixel (latent) | tau_0-WM pairs a 5.5B Wan-based Video Action Model that jointly denoises future video latents and action chunks with an Action-Conditioned Video Simulator that scores candidate action chunks via predicted dense rewards, and the two interfaces together enable propose-rank-and-rectify control across three real-robot embodiments. |
 | 2026-06 | [WALL-WM: Carving World Action Modeling at the Event Joints (WALL-WM)](https://arxiv.org/abs/2606.01955) | Wan 2.2-5B multi-view video DiT with layer-wise one-way cross-attention into a separate action DiT, plus a Qwen3.5-9B VLM with mixture-of-transformers Staircase latent CoT decoding | Pixel (latent) | WALL-WM shifts video-action learning from chunk-centric to event-centric by pairing a Wan2.2-5B multi-view video DiT with a layer-coupled action DiT, adding Camera RoPE plus sight-cone geometric masking for calibration-free multi-camera support, and decoding latent chain-of-thought through Staircase parallel reasoning to drive variable-length event or fixed-horizon unified deployment. |
 | 2026-07 | [⚡ ST-WAM: Semantic-Temporal World Action Model for Robust Manipulation under Visual Distribution Shifts](https://arxiv.org/abs/2607.28993) | Wan2.2-TI2V-5B video DiT + DINOv3 ViT-S/16 semantic expert + action DiT in a three-branch Mixture-of-Transformers | Pixel (latent) ∧ Feature (teacher) | ST-WAM jointly predicts future VAE latents and DINO semantic features while current-anchored retrieval injects task-relevant DINO history into action generation, improving zero-shot LIBERO-Plus by 21.3 points with no explicit future decoding at inference. |
+| 2026-12 | [I-WAM: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens (I-WAM)](https://arxiv.org/abs/2612.21000) | Frozen Wan2.2-TI2V-5B video DiT + ControlNet/VACE-style control branch + supervised interaction-token extractor + action head | Feature (tap) | I-WAM extracts explicitly supervised interaction tokens (region, state, relation) and progress-aligned frames from a single human RGB video to condition a frozen Wan2.2-TI2V-5B world model, tapping intermediate features for action prediction without generating future RGB frames at inference. |
 
 ---
 
