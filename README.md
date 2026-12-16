@@ -34,7 +34,7 @@
 - [Survey Highlights](#survey-highlights)
 - [Timeline At A Glance](#timeline-at-a-glance)
 - [How To Use This List](#how-to-use-this-list)
-- [Render-and-Decode](#render-and-decode) (58)
+- [Render-and-Decode](#render-and-decode) (59)
 - [Latent-Only](#latent-only) (38)
 - [Video-Generation-Free](#video-generation-free) (13)
 - **[Contributing](#contributing) — add or update a WAM paper**
@@ -54,7 +54,7 @@ We have opened two community channels for WAM survey readers and paper-list cont
 
 - **The rule is simple:** a model is a WAM when its predicted future is used by the action path. The future may help produce, score, train, or check actions.
 - **The survey uses two views.** One view asks what the method predicts. The other breaks each method into substrate, backbone, action coupling, and deployment style.
-- **The list has three families:** **Render-and-Decode** (58), **Latent-Only** (38), and **Video-Generation-Free** (13).
+- **The list has three families:** **Render-and-Decode** (59), **Latent-Only** (38), and **Video-Generation-Free** (13).
 - **The trend is easy to see:** newer methods often generate less of the future when control does not need full video. The ⚡ mark highlights papers with an explicit speed, memory, or data-efficiency move.
 - **The paper connects the list to broader questions** about interaction, causality, persistence, physical plausibility, data, evaluation, and open challenges.
 
@@ -82,10 +82,10 @@ Papers are grouped by the survey's three families and listed by first arXiv mont
 
 | Family | Papers | What it predicts |
 |:---|:---:|:---|
-| [Render-and-Decode](#render-and-decode) | 58 | A visible or rendered future, such as RGB video, RGB-D, or multi-view frames. |
+| [Render-and-Decode](#render-and-decode) | 59 | A visible or rendered future, such as RGB video, RGB-D, or multi-view frames. |
 | [Latent-Only](#latent-only) | 39 | A hidden future representation, such as denoising features, teacher embeddings, flow, masks, or value maps. |
 | [Video-Generation-Free](#video-generation-free) | 14 | A non-video predictive signal from an LLM, VLM, diffusion policy, JEPA / DINO model, audio model, or geometric predictor. |
-| **Total** | **111** | ⚡ 27 papers carry an explicit efficiency move |
+| **Total** | **112** | ⚡ 28 papers carry an explicit efficiency move |
 
 ## Render-and-Decode
 
@@ -151,6 +151,7 @@ These methods produce a visible or otherwise rendered future, such as RGB video,
 | 2026-05 | [SWEET: Sparse World Modeling with Image Editing for Embodied Task Execution (SWEET)](https://arxiv.org/abs/2605.19319) | FLUX Kontext image-editing DiT fine-tuned with LoRA rank 32 plus a modified diffusion policy with DDPM denoising | Pixel (decoded) | SWEET treats a pretrained image editing model as a sparse visual world model that successively imagines task-critical keyframes and feeds adjacent pairs to a goal-conditioned diffusion policy, producing visual plans roughly forty times faster than a dense Wan2.2 video rollout. |
 | 2026-05 | [DriveWAM: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving (DriveWAM)](https://arxiv.org/abs/2605.28544) | Wan2.2-5B video DiT with frozen Qwen3-VL-8B guidance VLM | Pixel (latent) | DriveWAM turns a Wan2.2-5B video DiT into an autoregressive video-action policy with chunk-level VLM intent guidance and a bounded selective KV memory pool that keeps prediction-relevant tokens for long-horizon driving. |
 | 2026-05 | [Turning Video Models into Generalist Robot Policies (VERA)](https://arxiv.org/abs/2605.27817) | Action-free video planner + Jacobian inverse dynamics | Pixel (decoded) | Loose WAM: a separate J-IDM translates generated visual lookahead into robot action chunks while leaving the video world model action-free. |
+| 2026-12 | [⚡ Real-Time VLAs with World Model Foresight (WM4VLA)](https://arxiv.org/abs/2612.17132) (AAAI 2027) · [Code](https://github.com/ky-ji/WM4VLA) | Cosmos-Predict2.5-2B / DreamDojo + π0.5 / GR00T-N1.6 | Pixel (decoded) | 133.5× accelerated 1-step skip-dynamics visual world model (31.3 ms on RTX 4090) forecasts execution-time RGB observations ahead of frozen or adapted VLAs for real-time asynchronous control. |
 
 ---
 
